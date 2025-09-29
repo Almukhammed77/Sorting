@@ -1,0 +1,30 @@
+package algorithms;
+
+import metrics.PerformanceTracker;
+
+public class InsertionSort {
+    private PerformanceTracker tracker;
+
+    public InsertionSort(PerformanceTracker tracker) {
+        this.tracker = tracker;
+    }
+    public void sort(int[] arr) {
+        int n = arr.length;
+        for (int i = 1; i < n; i++) {
+            int key = arr[i];
+            int j = i - 1;
+
+            if (arr[j] <= key) {
+                tracker.incrementComparisons();
+                continue;
+            }
+            while (j >= 0 && arr[j] > key) {
+                tracker.incrementComparisons();
+                arr[j + 1] = arr[j];
+                tracker.incrementSwaps();
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+    }
+}
